@@ -36,5 +36,10 @@ var updateCmd = &cobra.Command{
 func init() {
 	rootCmd.AddCommand(updateCmd)
 	updateCmd.Flags().StringP("config", "c", "", "Config file for update")
-	updateCmd.Flags().BoolP("noop", "n", false, "Don't actually install/update files")
+	updateCmd.Flags().BoolP(
+		"noop",
+		"n",
+		false,
+		"Don't actually install/update files",
+	)
 }

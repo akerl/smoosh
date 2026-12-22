@@ -1,3 +1,4 @@
+// Package config defines the configuration schema
 package config
 
 import (
@@ -15,8 +16,9 @@ import (
 )
 
 const (
-	defaultConfigName = ".smoosh/config.yml"
-	defaultTmpDirName = ".smoosh/cache"
+	defaultConfigName             = ".smoosh/config.yml"
+	defaultTmpDirName             = ".smoosh/cache"
+	dirPerm           fs.FileMode = 0o750
 )
 
 // Source defines a repo to pull files from
@@ -37,7 +39,6 @@ type Config struct {
 // NewConfig loads a config from a given file or the default location
 func NewConfig(file string) (Config, error) {
 	var c Config
-	var err error
 
 	path := file
 	if path == "" {
@@ -145,6 +146,7 @@ func (s *Source) install(c *Config) error { //revive:disable-line cyclomatic
 		return err
 	}
 
+	//revive:disable-next-line:line-length-limit
 	return filepath.Walk(path, func(itemAbs string, info fs.FileInfo, err error) error {
 		if err != nil {
 			return err
@@ -164,7 +166,7 @@ func (s *Source) install(c *Config) error { //revive:disable-line cyclomatic
 		targetItem := filepath.Join(root, item)
 
 		if info.IsDir() {
-			return os.MkdirAll(targetItem, 0750)
+			return os.MkdirAll(targetItem, dirPerm)
 		}
 
 		contents, err := os.ReadFile(itemAbs)
@@ -209,7 +211,9 @@ func isUpToDate(contents []byte, file string) (bool, error) {
 }
 
 func shouldIgnore(item string, list []string) (bool, error) {
-	defaultIgnore, err := regexp.Compile("(^|/)(.git|.gitignore|.gitmodules)(/|$)")
+	defaultIgnore, err := regexp.Compile(
+		"(^|/)(.git|.gitignore|.gitmodules)(/|$)",
+	)
 	if err != nil {
 		return false, err
 	}
@@ -250,7 +254,7 @@ func pullSource(path string) error {
 }
 
 func cloneSource(path, url string) error {
-	err := os.MkdirAll(path, 0750)
+	err := os.MkdirAll(path, dirPerm)
 	if err != nil {
 		return err
 	}

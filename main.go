@@ -1,3 +1,4 @@
+// Smoosh maintains local dotfiles
 package main
 
 import (

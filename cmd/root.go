@@ -1,3 +1,4 @@
+// Package cmd defines the CLI structure
 package cmd
 
 import (
@@ -5,7 +6,8 @@ import (
 )
 
 var rootCmd = &cobra.Command{
-	Use:           "smoosh",
+	Use: "smoosh",
+	//revive:disable-next-line:line-length-limit
 	Short:         "Smoosh together files from one or more repos into a target directory",
 	SilenceUsage:  true,
 	SilenceErrors: true,
